@@ -1,0 +1,18 @@
+association_id,rs_ids,effect_allele,p_mantissa,p_exponent,p_value,or_per_copy,beta,ci_lower,ci_upper,risk_frequency,efo_traits,reported_trait,mapped_genes,study,pubmed_id,first_author
+64203599,rs2074585,rs2074585-A,2,-73,2e-73,,0.04022897 unit decrease,0.036,0.045,0.514336,basophil percentage of leukocytes,Basophil percentage of white cells,IQGAP1,GCST90002380,32888494,Vuckovic D
+64204481,rs2074585,rs2074585-A,6,-59,6e-59,,0.035954453 unit decrease,0.032,0.04,0.514337,basophil count,Basophil count,IQGAP1,GCST90002379,32888494,Vuckovic D
+62499048,rs2074585,rs2074585-A,4,-49,4e-49,,,,,0.565039,basophil count,Basophil count,IQGAP1,GCST90002296,32888493,Chen MH
+36056288,rs2074585,rs2074585-G,1,-37,1e-37,,0.0395814 unit increase,0.034,0.046,0.486853,balding measurement,Male-pattern baldness,IQGAP1,GCST007020,30573740,Yap CX
+36517026,rs2074585,rs2074585-?,3,-22,3e-22,,,,,NR,Eczematoid dermatitis,Eczema,IQGAP1,GCST007075,30595370,Kichaev G
+36043936,rs2074585,rs2074585-?,3,-21,2.9999999999999995e-21,,,,,NR,balding measurement,Balding type 1,IQGAP1,GCST007038,30595370,Kichaev G
+22665815,rs2074585,rs2074585-A,2,-20,2e-20,,0.03212169 unit decrease,0.025,0.039,0.5144,basophil percentage of leukocytes,Basophil percentage of white cells,IQGAP1,GCST004631,27863252,Astle WJ
+22489679,rs2074585,rs2074585-A,2,-16,2e-16,,0.02881194 unit decrease,0.022,0.036,0.5143,basophil count,White blood cell count (basophil),IQGAP1,GCST004618,27863252,Astle WJ
+21790452,rs2074585,rs2074585-A,1,-13,1e-13,,0.0259891 unit decrease,0.019,0.033,0.5143,basophil percentage of granulocytes,Basophil percentage of granulocytes,IQGAP1,GCST004634,27863252,Astle WJ
+217560767,rs2074585,rs2074585-G,1,-13,1e-13,,0.0161977 unit decrease,0.012,0.02,0.486324,body shape measurement,Body shape phenotype PC2,IQGAP1,GCST90832990,38640244,Peruchet-Noray L
+227516641,rs2074585,rs2074585-A,2,-13,2e-13,,0.044694312 SD unit increase,0.033,0.057,NR,serum IgM amount,Immunoglobulin M levels,IQGAP1,GCST90996207,42642615,Willis TW
+36458875,rs2074585,rs2074585-?,9,-13,9e-13,,,,,NR,red cell distribution width,Red cell distribution width,IQGAP1,GCST007074,30595370,Kichaev G
+64334534,rs2074585,rs2074585-A,5,-12,5e-12,,0.015306943 unit increase,0.011,0.02,0.514317,red cell distribution width,Red cell distribution width,IQGAP1,GCST90002404,32888494,Vuckovic D
+35939338,rs2074585,rs2074585-A,2,-11,2e-11,,0.041139 unit decrease,,,NR,alopecia,Male-pattern baldness,IQGAP1,GCST006661,28196072,Hagenaars SP
+63825179,rs2074585,rs2074585-A,9,-9,9.000000000000001e-09,,0.0160303 unit increase,0.011,0.022,0.513762,testosterone measurement,Total testosterone levels,IQGAP1,GCST90012112,32042192,Ruth KS
+97326287,rs2074585,rs2074585-G,2,-7,2e-07,,0.0170713 unit decrease,0.011,0.024,0.472394,testosterone measurement,Testosterone levels,IQGAP1,GCST90104272,35192695,Haas CB
+97330519,rs2074585,rs2074585-?,2,-7,2e-07,,5.164 z score increase,,,NR,testosterone measurement,Testosterone levels,IQGAP1,GCST90104296,35192695,Haas CB

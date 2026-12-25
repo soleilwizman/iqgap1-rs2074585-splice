@@ -1,0 +1,180 @@
+type,study,trait_or_tissue,method,set_size,PIP_A_rs2074585,PIP_B_rs59240733,lead_p
+eqtl,gtex-v10_ge_fibroblast_ensg00000140575,ENSG00000140575,SuSie,1,1.0,0,2.25e-53
+eqtl,gtex-v10_exon_fibroblast_ensg00000140575_13_15_90499995_90500371,ENSG00000140575.13_15_90499995_90500371,SuSie,1,1.0,0,4.34e-43
+eqtl,gtex-v10_ge_artery_tibial_ensg00000140575,ENSG00000140575,SuSie,1,1.0,0,3.83e-45
+eqtl,gtex-v10_exon_skin_sun_exposed_ensg00000140575_13_15_90501390_90502238,ENSG00000140575.13_15_90501390_90502238,SuSie,1,0.9999,0,3.45e-57
+eqtl,gtex-v10_ge_pancreas_ensg00000140575,ENSG00000140575,SuSie,1,0.9996,0,1.34e-31
+eqtl,gtex-v10_ge_skin_sun_exposed_ensg00000140575,ENSG00000140575,SuSie,1,0.9995,0,7.30e-62
+eqtl,gtex-v10_ge_skin_not_sun_exposed_ensg00000140575,ENSG00000140575,SuSie,1,0.9985,0,2.59e-42
+eqtl,OTAR3087_MAGE_ge_LCL_ENSG00000140575,ENSG00000140575,SuSie,1,0.9983,0,5.69e-25
+eqtl,gtex-v10_ge_adipose_visceral_ensg00000140575,ENSG00000140575,SuSie,1,0.9978,0,3.40e-42
+eqtl,gtex-v10_ge_blood_ensg00000140575,ENSG00000140575,SuSie,1,0.9975,0,5.31e-28
+eqtl,OTAR3087_MAGE_tx_LCL_ENST00000559809,ENST00000559809,SuSie,1,0.9973,0,1.73e-20
+eqtl,gtex-v10_ge_thyroid_ensg00000140575,ENSG00000140575,SuSie,1,0.9964,0,2.36e-49
+eqtl,OTAR3087_MAGE_exon_LCL_ENSG00000140575.13_15_90491333_90491545,ENSG00000140575.13_15_90491333_90491545,SuSie,1,0.9962,0,3.75e-16
+eqtl,gtex-v10_ge_artery_aorta_ensg00000140575,ENSG00000140575,SuSie,1,0.9946,0,2.14e-31
+eqtl,gtex-v10_ge_lung_ensg00000140575,ENSG00000140575,SuSie,1,0.9932,0,8.49e-41
+eqtl,gtex-v10_ge_adipose_subcutaneous_ensg00000140575,ENSG00000140575,SuSie,1,0.9932,0,3.80e-47
+eqtl,gtex-v10_exon_artery_tibial_ensg00000140575_13_15_90491333_90491545,ENSG00000140575.13_15_90491333_90491545,SuSie,1,0.993,0,5.51e-32
+eqtl,gtex-v10_ge_minor_salivary_gland_ensg00000140575,ENSG00000140575,SuSie,1,0.9921,0,1.10e-16
+eqtl,gtex-v10_ge_breast_ensg00000140575,ENSG00000140575,SuSie,1,0.9797,0,1.43e-29
+eqtl,gtex-v10_exon_adipose_visceral_ensg00000140575_13_15_90477665_90477889,ENSG00000140575.13_15_90477665_90477889,SuSie,1,0.9754,0,4.96e-35
+eqtl,gtex-v10_exon_adipose_subcutaneous_ensg00000140575_13_15_90491333_90491545,ENSG00000140575.13_15_90491333_90491545,SuSie,1,0.9563,0,1.43e-35
+eqtl,quach_2016_exon_monocyte_pam3csk4_ensg00000140575_13_15_90486954_90487089,ENSG00000140575.13_15_90486954_90487089,SuSie,1,0.95,0,6.80e-14
+eqtl,quach_2016_exon_monocyte_naive_ensg00000140575_13_15_90483361_90483593,ENSG00000140575.13_15_90483361_90483593,SuSie,1,0.95,0,3.21e-26
+eqtl,lepik_2017_ge_blood_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,4.59e-42
+eqtl,blueprint_exon_monocyte_ensg00000140575_13_15_90472840_90473010,ENSG00000140575.13_15_90472840_90473010,SuSie,1,0.95,0,3.36e-23
+eqtl,quach_2016_ge_monocyte_r848_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,7.50e-19
+eqtl,blueprint_exon_neutrophil_ensg00000140575_13_15_90499995_90500371,ENSG00000140575.13_15_90499995_90500371,SuSie,1,0.95,0,1.06e-15
+eqtl,quach_2016_ge_monocyte_iav_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,4.00e-23
+eqtl,quach_2016_ge_monocyte_lps_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,1.29e-18
+eqtl,quach_2016_ge_monocyte_naive_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,9.59e-23
+eqtl,quach_2016_ge_monocyte_pam3csk4_ensg00000140575,ENSG00000140575,SuSie,1,0.95,0,6.24e-19
+eqtl,gtex-v10_exon_lung_ensg00000140575_13_15_90486954_90487089,ENSG00000140575.13_15_90486954_90487089,SuSie,2,0.9395,0.0597,3.28e-31
+eqtl,gtex-v10_tx_skin_sun_exposed_enst00000558491,ENST00000558491,SuSie,13,0.8983,0.0221,9.25e-10
+eqtl,twinsuk_ge_fat_ensg00000140575,ENSG00000140575,SuSie,2,0.8899,0.0601,1.70e-33
+eqtl,gtex-v10_ge_lcl_ensg00000140575,ENSG00000140575,SuSie,2,0.884,0.116,1.14e-22
+eqtl,pisa_exon_pancreatic_islet_ensg00000140575_13_15_90456152_90456315,ENSG00000140575.13_15_90456152_90456315,SuSie,2,0.8704,0.0796,1.09e-12
+eqtl,gtex-v10_ge_nerve_tibial_ensg00000140575,ENSG00000140575,SuSie,2,0.8579,0.1421,2.49e-38
+eqtl,twinsuk_exon_fat_ensg00000140575_13_15_90501390_90502238,ENSG00000140575.13_15_90501390_90502238,SuSie,2,0.8454,0.1046,4.06e-22
+eqtl,gtex-v10_ge_esophagus_muscularis_ensg00000140575,ENSG00000140575,SuSie,2,0.8307,0.1689,9.37e-24
+eqtl,gtex-v10_ge_heart_atrial_appendage_ensg00000140575,ENSG00000140575,SuSie,3,0.8241,0.1131,6.22e-26
+eqtl,gtex-v10_ge_colon_transverse_ensg00000140575,ENSG00000140575,SuSie,2,0.8146,0.1849,5.58e-24
+eqtl,gtex-v10_exon_pancreas_ensg00000140575_13_15_90500372_90500854,ENSG00000140575.13_15_90500372_90500854,SuSie,2,0.8104,0.1892,1.22e-22
+eqtl,gtex-v10_ge_stomach_ensg00000140575,ENSG00000140575,SuSie,17,0.7689,0.0048,2.74e-21
+eqtl,fusion_ge_adipose_naive_ensg00000140575,ENSG00000140575,SuSie,72,0.6516,0.0232,1.21e-16
+eqtl,geuvadis_ge_lcl_ensg00000140575,ENSG00000140575,SuSie,3,0.6504,0.2209,1.28e-13
+eqtl,gtex-v10_exon_blood_ensg00000140575_13_15_90500855_90501389,ENSG00000140575.13_15_90500855_90501389,SuSie,47,0.5633,0.0544,1.19e-19
+eqtl,fairfax_2014_microarray_monocyte_ifn24_ilmn_1803819,ILMN_1803819,SuSie,2,0.52,0.43,3.74e-11
+eqtl,gtex-v10_ge_testis_ensg00000140575,ENSG00000140575,SuSie,2,0.4845,0.5043,2.12e-19
+eqtl,twinsuk_ge_lcl_ensg00000140575,ENSG00000140575,SuSie,2,0.4799,0.4701,7.94e-16
+eqtl,gilchrist_2021_microarray_nk-cell_naive_ilmn_1803819,ILMN_1803819,SuSie,44,0.4297,0.1538,3.09e-12
+eqtl,alasoo_2018_ge_macrophage_ifng_salmonella_ensg00000140575,ENSG00000140575,SuSie,108,0.3695,0.0291,3.33e-8
+eqtl,fairfax_2014_microarray_monocyte_naive_ilmn_1803819,ILMN_1803819,SuSie,104,0.3506,0.0196,2.27e-16
+eqtl,fairfax_2014_microarray_monocyte_lps24_ilmn_1803819,ILMN_1803819,SuSie,37,0.3404,0.4702,1.52e-9
+eqtl,blueprint_tx_monocyte_enst00000558003,ENST00000558003,SuSie,62,0.2813,0.1485,3.16e-8
+eqtl,gtex-v10_exon_lcl_ensg00000140575_13_15_90483361_90483593,ENSG00000140575.13_15_90483361_90483593,SuSie,45,0.2803,0.3335,1.60e-13
+eqtl,cedar_microarray_t-cell_cd4_ilmn_1803819,ILMN_1803819,SuSie,141,0.1575,0.124,5.23e-8
+eqtl,gtex-v10_tx_lung_enst00000558491,ENST00000558491,SuSie,30,0.1329,0.0105,4.84e-12
+eqtl,fairfax_2014_microarray_monocyte_lps2_ilmn_1803819,ILMN_1803819,SuSie,85,0.1083,0.5838,2.93e-9
+eqtl,gtex-v10_exon_pituitary_ensg00000140575_13_15_90499995_90500371,ENSG00000140575.13_15_90499995_90500371,SuSie,45,0.089,0.5251,1.80e-25
+eqtl,gtex-v10_exon_thyroid_ensg00000140575_13_15_90474485_90474693,ENSG00000140575.13_15_90474485_90474693,SuSie,73,0.0686,0.0117,3.74e-38
+eqtl,twinsuk_exon_lcl_ensg00000140575_13_15_90497232_90497340,ENSG00000140575.13_15_90497232_90497340,SuSie,2,0.0419,0.9081,3.39e-10
+eqtl,pisa_ge_pancreatic_islet_ensg00000140575,ENSG00000140575,SuSie,62,0.0361,0.0035,2.28e-14
+eqtl,alasoo_2018_exon_macrophage_naive_ensg00000140575_13_15_90440529_90440615,ENSG00000140575.13_15_90440529_90440615,SuSie,90,0.033,0,1.41e-9
+eqtl,gtex-v10_tx_artery_tibial_enst00000558491,ENST00000558491,SuSie,60,0.0294,0.0051,5.77e-9
+eqtl,blueprint_ge_neutrophil_ensg00000140575,ENSG00000140575,SuSie,22,0.029,0,3.40e-12
+eqtl,kim-hellmuth_2017_microarray_monocyte_naive_ilmn_1803819,ILMN_1803819,SuSie,41,0.0289,0.0179,5.82e-9
+eqtl,alasoo_2018_ge_macrophage_naive_ensg00000140575,ENSG00000140575,SuSie,90,0.0118,0,6.82e-11
+eqtl,gtex-v10_tx_skin_not_sun_exposed_enst00000558003,ENST00000558003,SuSie,56,0.0061,0,1.93e-8
+eqtl,twinsuk_ge_blood_ensg00000140575,ENSG00000140575,SuSie,102,0.0059,0.0131,2.26e-8
+eqtl,kim-hellmuth_2017_microarray_monocyte_ivt_90min_ilmn_1803819,ILMN_1803819,SuSie,108,0.0057,0.0196,1.40e-7
+eqtl,lepik_2017_exon_blood_ensg00000140575_13_15_90500372_90500854,ENSG00000140575.13_15_90500372_90500854,SuSie,1,0,0.95,8.92e-20
+gwas,GCST90474566,Basophill percentage (UKB data field 30220),PICS,1,0.9996,0,6.57e-78
+gwas,GCST90002380,Basophil percentage of white cells,SuSiE-inf,1,0.9996,0,2.19e-74
+gwas,GCST90044364,"Blood clot, DVT, bronchitis, emphysema, asthma, rhinitis, eczema, allergy diagnosed by doctor: Hayfever, allergic rhinitis or eczema (UKB data field 6152_9)",SuSiE-inf,1,0.9995,0,1.05e-23
+gwas,GCST90043619,Hair/balding pattern: Pattern 4 (UKB data field 2395_4),SuSiE-inf,1,0.9993,0,3.85e-21
+gwas,GCST90044359,"Blood clot, DVT, bronchitis, emphysema, asthma, rhinitis, eczema, allergy diagnosed by doctor: PHESANT recoding (UKB data field 6152_100)",SuSiE-inf,1,0.9983,0,4.45e-14
+gwas,GCST90043616,Hair/balding pattern: Pattern 1 (UKB data field 2395_1),SuSiE-inf,1,0.9967,0,4.39e-20
+gwas,GCST90002292,Basophil count,SuSiE-inf,1,0.996,0,2.54e-51
+gwas,GCST90002379,Basophil count,SuSiE-inf,1,0.9904,0,2.80e-60
+gwas,GCST90474541,Basophill count (UKB data field 30160),PICS,1,0.9902,0,1.06e-41
+gwas,GCST007020,Male-pattern baldness,PICS,1,0.9854,0,1.00e-37
+gwas,GCST90002296,Basophil count,PICS,1,0.9744,0,4.00e-49
+gwas,GCST004631,Basophil percentage of white cells,SuSiE-inf,2,0.9361,0.0463,1.85e-20
+gwas,GCST007075,Eczema,PICS,5,0.8887,0.0535,3.00e-22
+gwas,GCST007038,Balding type 1,PICS,20,0.8675,0.0577,3.00e-21
+gwas,GCST004618,White blood cell count (basophil),SuSiE-inf,19,0.8443,0.0608,1.56e-16
+gwas,GCST004634,Basophil percentage of granulocytes,SuSiE-inf,23,0.7707,0.1105,1.04e-13
+gwas,GCST90002369,Red cell distribution width,SuSiE-inf,36,0.7616,0,5.81e-16
+gwas,GCST90002404,Red cell distribution width,SuSiE-inf,39,0.7184,0.01,1.44e-12
+gwas,GCST90013986,Basophil count,SuSiE-inf,11,0.7044,0.2045,5.03e-43
+gwas,GCST006661,Male-pattern baldness,SuSiE-inf,77,0.4637,0.0058,2.19e-11
+gwas,GCST90691857,"Heel bone mineral density (BMD) T-score, automated right (UKB data field 4125)",SuSiE-inf,77,0.4196,0.025,7.98e-11
+gwas,GCST90691855,"Heel quantitative ultrasound index (QUI), direct entry right (UKB data field 4123)",SuSiE-inf,77,0.4191,0.025,7.98e-11
+gwas,GCST90692948,"Heel quantitative ultrasound index (QUI), direct entry right (UKB data field 4123)",SuSiE-inf,78,0.3686,0.0218,2.16e-10
+gwas,GCST90692950,"Heel bone mineral density (BMD) T-score, automated right (UKB data field 4125)",SuSiE-inf,78,0.3655,0.0216,2.20e-10
+gwas,GCST90691856,Heel bone mineral density (BMD) right (UKB data field 4124),SuSiE-inf,78,0.326,0.0211,1.06e-10
+gwas,GCST90473684,ICD10 J30: Vasomotor and allergic rhinitis,PICS,100,0.322,0.0634,6.99e-11
+gwas,GCST90475583,Squamous cell carcinoma (PheCode 172.22),SuSiE-inf,76,0.3097,0,3.63e-10
+gwas,GCST90692949,Heel bone mineral density (BMD) right (UKB data field 4124),SuSiE-inf,78,0.3038,0.0187,2.30e-10
+gwas,GCST90692947,Heel broadband ultrasound attenuation right (UKB data field 4120),PICS,107,0.2171,0.0522,3.97e-9
+gwas,GCST90038664,Allergic rhinitis,SuSiE-inf,3,0.1924,0.7066,4.29e-10
+gwas,GCST90013970,Allergic rhinitis (SPA correction),SuSiE-inf,2,0.1632,0.8368,6.84e-25
+gwas,GCST90013920,Allergic rhinitis (Firth correction),SuSiE-inf,2,0.1607,0.8393,6.69e-25
+gwas,GCST90691854,Heel broadband ultrasound attenuation right (UKB data field 4120),SuSiE-inf,103,0.1495,0.0175,1.58e-9
+gwas,GCST90468131,Hayfever,PICS,94,0.0842,0.4108,1.63e-10
+gwas,GCST90692946,"Heel bone mineral density (BMD) T-score, automated left (UKB data field 4106)",SuSiE-inf,82,0.0367,0.0043,3.75e-11
+gwas,GCST90692944,"Heel quantitative ultrasound index (QUI), direct entry left (UKB data field 4104)",SuSiE-inf,82,0.0365,0.0043,3.69e-11
+gwas,GCST010984,"Allergic disease (asthma, hay fever and/or eczema) (multivariate analysis)",PICS,84,0.0346,0.063,2.00e-11
+gwas,GCST010985,"Allergic disease (asthma, hay fever and/or eczema) (age of onset)",PICS,84,0.0346,0.063,2.00e-11
+gwas,GCST009719,Allergic rhinitis,PICS,79,0.0333,0.0621,6.00e-12
+gwas,GCST90691853,"Heel bone mineral density (BMD) T-score, automated left (UKB data field 4106)",SuSiE-inf,89,0.0292,0.0034,3.07e-11
+gwas,GCST90691851,"Heel quantitative ultrasound index (QUI), direct entry left (UKB data field 4104)",SuSiE-inf,89,0.0292,0.0033,3.07e-11
+gwas,GCST90475168,"Blood urea nitrogen (BUN, minimum, inv-norm transformed)",SuSiE-inf,85,0.0269,0,5.08e-10
+gwas,GCST90692945,Heel bone mineral density (BMD) left (UKB data field 4105),SuSiE-inf,87,0.0246,0.004,1.85e-10
+gwas,GCST90278621,Bone density Z-score,SuSiE-inf,82,0.0186,0.0069,6.18e-9
+gwas,GCST90691852,Heel bone mineral density (BMD) left (UKB data field 4105),SuSiE-inf,96,0.0182,0.003,1.59e-10
+gwas,GCST90860787,Bone mineral density (BMD T-score),PICS,87,0.0182,0.0049,2.00e-9
+gwas,GCST90692943,Heel broadband ultrasound attenuation left (UKB data field 4101),SuSiE-inf,83,0.017,0.0046,2.28e-9
+gwas,GCST90278620,Bone density T-score,SuSiE-inf,81,0.0162,0.0072,5.99e-9
+gwas,GCST90691850,Heel broadband ultrasound attenuation left (UKB data field 4101),SuSiE-inf,85,0.0143,0.0037,1.51e-9
+gwas,GCST004624,Sum eosinophil basophil counts,SuSiE-inf,169,0.01,0.0049,5.77e-8
+gwas,GCST90475438,"lymphocyte (fraction, minimum, inv-norm transformed)",SuSiE-inf,81,0.0075,0,9.95e-15
+gwas,GCST90000025,Appendicular lean mass,SuSiE-inf,77,0.0068,0.0029,5.92e-8
+gwas,GCST90309353,Bone density (confirmatory factor analysis Factor 19),SuSiE-inf,107,0.0052,0,5.62e-9
+gwas,GCST90691753,Comparative height size at age 10 (UKB data field 1697),SuSiE-inf,64,0.004,0,1.14e-16
+gwas,GCST90475432,"lymphocyte (fraction, maximum, inv-norm transformed)",SuSiE-inf,97,0.0039,0,3.59e-28
+gwas,GCST90475535,"neutrophil (fraction, maximum, inv-norm transformed)",SuSiE-inf,83,0.0021,0,6.92e-11
+gwas,GCST90309345,Respiratory disease (confirmatory factor analysis Factor 11),SuSiE-inf,1,0,0.9639,6.56e-10
+sceqtl,OTAR2057_IBDverse_ge_Colonocyte_CAECAM7+_KRT20+_IFI27+_ENSG00000140575,ENSG00000140575,SuSie,1,0.9824,0,6.57e-15
+sceqtl,OTAR2057_IBDverse_ge_Colonocyte_Progenitor_OLMF4++Ki67+_ENSG00000140575,ENSG00000140575,SuSie,1,0.9605,0,1.12e-12
+sceqtl,OTAR2057_IBDverse_ge_Colonocyte_RBFOX1+_ENSG00000140575,ENSG00000140575,SuSie,41,0.0064,0,6.19e-11
+sqtl,gtex-v10_leafcutter_breast_15_90466091_90466253_clu_32381__,15:90466091:90466253:clu_32381_+,SuSie,1,0.9999,0,5.25e-27
+sqtl,gtex-v10_leafcutter_thyroid_15_90466091_90466253_clu_33669__,15:90466091:90466253:clu_33669_+,SuSie,1,0.9997,0,6.13e-34
+sqtl,gtex-v10_leafcutter_nerve_tibial_15_90466091_90466253_clu_32834__,15:90466091:90466253:clu_32834_+,SuSie,1,0.9996,0,1.50e-32
+sqtl,gtex-v10_leafcutter_muscle_15_90466091_90466253_clu_27541__,15:90466091:90466253:clu_27541_+,SuSie,1,0.9983,0,6.37e-58
+sqtl,gtex-v10_leafcutter_adipose_visceral_15_90466091_90466269_clu_30721__,15:90466091:90466269:clu_30721_+,SuSie,1,0.998,0,8.41e-38
+sqtl,gtex-v10_leafcutter_colon_transverse_15_90466091_90466269_clu_31511__,15:90466091:90466269:clu_31511_+,SuSie,1,0.9726,0,1.80e-18
+sqtl,gtex-v10_leafcutter_esophagus_muscularis_15_90466091_90466269_clu_29306__,15:90466091:90466269:clu_29306_+,SuSie,1,0.9721,0,1.01e-18
+sqtl,gtex-v10_leafcutter_colon_sigmoid_15_90466091_90466269_clu_29348__,15:90466091:90466269:clu_29348_+,SuSie,1,0.9697,0,3.11e-18
+sqtl,gtex-v10_majiq_skin_sun_exposed_ensg00000140575_t_90466001-90466091_90390824-90466047,ENSG00000140575:t:90466001-90466091:90390824-90466047,SuSie,1,0.9517,0,1.40e-20
+sqtl,gtex-v10_majiq_skin_sun_exposed_ensg00000140575_s_90474322-90474857_90474857-90475689,ENSG00000140575:s:90474322-90474857:90474857-90475689,SuSie,2,0.9411,0.0257,3.42e-14
+sqtl,gtex-v10_majiq_skin_sun_exposed_ensg00000140575_s_90486095-90486558_90486132-90486954,ENSG00000140575:s:90486095-90486558:90486132-90486954,SuSie,2,0.9383,0,1.08e-14
+sqtl,gtex-v10_leafcutter_small_intestine_15_90466091_90466253_clu_28714__,15:90466091:90466253:clu_28714_+,SuSie,2,0.9154,0.0578,3.13e-12
+sqtl,gtex-v10_leafcutter_uterus_15_90466091_90466253_clu_24627__,15:90466091:90466253:clu_24627_+,SuSie,2,0.9078,0.0632,4.61e-9
+sqtl,gtex-v10_majiq_artery_tibial_ensg00000140575_s_90486095-90486558_90486132-90486954,ENSG00000140575:s:90486095-90486558:90486132-90486954,SuSie,2,0.9042,0.0781,1.46e-10
+sqtl,gtex-v10_majiq_artery_aorta_ensg00000140575_t_90466001-90466091_90390824-90466047,ENSG00000140575:t:90466001-90466091:90390824-90466047,SuSie,2,0.8974,0.0972,2.86e-22
+sqtl,gtex-v10_leafcutter_testis_15_90466091_90466269_clu_54546__,15:90466091:90466269:clu_54546_+,SuSie,3,0.8908,0.0226,4.15e-10
+sqtl,brainseq_leafcutter_brain_15_90466091_90466269_clu_32910__,15:90466091:90466269:clu_32910_+,SuSie,2,0.7591,0.1909,3.66e-12
+sqtl,gtex-v10_majiq_artery_tibial_ensg00000140575_s_90390774-90391932_90390824-90466047,ENSG00000140575:s:90390774-90391932:90390824-90466047,SuSie,2,0.7509,0.2111,1.87e-16
+sqtl,gtex-v10_majiq_skin_sun_exposed_ensg00000140575_s_90486743-90487089_90487089-90487495,ENSG00000140575:s:90486743-90487089:90487089-90487495,SuSie,49,0.4399,0.108,2.41e-10
+sqtl,gtex-v10_majiq_lung_ensg00000140575_s_90474322-90474857_90474857-90475689,ENSG00000140575:s:90474322-90474857:90474857-90475689,SuSie,72,0.4281,0.2607,3.34e-20
+sqtl,gtex-v10_leafcutter_heart_atrial_appendage_15_90466091_90466253_clu_28095__,15:90466091:90466253:clu_28095_+,SuSie,2,0.3218,0.6534,2.58e-11
+sqtl,gtex-v10_majiq_skin_not_sun_exposed_ensg00000140575_s_90474064-90474239_90474133-90474485,ENSG00000140575:s:90474064-90474239:90474133-90474485,SuSie,7,0.3191,0.5563,1.06e-9
+sqtl,gtex-v10_majiq_lung_ensg00000140575_s_90486743-90487089_90487090-90487468,ENSG00000140575:s:90486743-90487089:90487090-90487468,SuSie,55,0.2551,0.0182,3.58e-9
+sqtl,gtex-v10_majiq_thyroid_ensg00000140575_s_90486743-90487089_90487089-90487495,ENSG00000140575:s:90486743-90487089:90487089-90487495,SuSie,12,0.2036,0.7223,2.43e-16
+sqtl,commonmind_leafcutter_dlpfc_naive_15_90466091_90466253_clu_30125__,15:90466091:90466253:clu_30125_+,SuSie,82,0.1298,0.0054,1.18e-9
+sqtl,gtex-v10_leafcutter_minor_salivary_gland_15_90466091_90466269_clu_26343__,15:90466091:90466269:clu_26343_+,SuSie,3,0.1128,0.8247,1.84e-12
+sqtl,van_de_bunt_2015_leafcutter_pancreatic_islet_15_90466091_90466269_clu_29462__,15:90466091:90466269:clu_29462_+,SuSie,84,0.1111,0.1439,3.85e-11
+sqtl,gtex-v10_majiq_skin_not_sun_exposed_ensg00000140575_s_90486743-90487089_90487089-90487495,ENSG00000140575:s:90486743-90487089:90487089-90487495,SuSie,92,0.0612,0.0711,1.38e-8
+sqtl,gtex-v10_majiq_colon_sigmoid_ensg00000140575_s_90486095-90486558_90486132-90486954,ENSG00000140575:s:90486095-90486558:90486132-90486954,SuSie,88,0.0531,0.0119,1.32e-9
+sqtl,blueprint_leafcutter_t-cell_15_90466091_90466253_clu_5494_-,15:90466091:90466253:clu_5494_-,SuSie,2,0.0456,0.9044,8.34e-19
+sqtl,gtex-v10_majiq_skin_sun_exposed_ensg00000140575_s_90484220-90484352_90484352-90486030,ENSG00000140575:s:90484220-90484352:90484352-90486030,SuSie,3,0.0293,0,1.57e-12
+sqtl,gtex-v10_majiq_nerve_tibial_ensg00000140575_s_90474064-90474239_90474133-90474485,ENSG00000140575:s:90474064-90474239:90474133-90474485,SuSie,57,0.0054,0,1.25e-13
+sqtl,gtex-v10_majiq_nerve_tibial_ensg00000140575_s_90486095-90486558_90486559-90486742,ENSG00000140575:s:90486095-90486558:90486559-90486742,SuSie,26,0.0038,0,1.00e-17
+sqtl,gtex-v10_majiq_adipose_subcutaneous_ensg00000140575_s_90486743-90487089_90487090-90487468,ENSG00000140575:s:90486743-90487089:90487090-90487468,SuSie,50,0.0036,0,9.78e-11
+sqtl,gtex-v10_majiq_adipose_visceral_ensg00000140575_s_90486095-90486558_90486132-90486954,ENSG00000140575:s:90486095-90486558:90486132-90486954,SuSie,69,0.0012,0,2.20e-7
+sqtl,gtex-v10_majiq_skin_not_sun_exposed_ensg00000140575_s_90486095-90486558_90486132-90486954,ENSG00000140575:s:90486095-90486558:90486132-90486954,SuSie,43,0,0.0031,5.40e-13
+tuqtl,gtex-v10_txrev_skin_sun_exposed_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,1,1.0,0,3.45e-34
+tuqtl,gtex-v10_txrev_artery_tibial_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,1,0.9597,0,2.53e-12
+tuqtl,gtex-v10_txrev_adipose_visceral_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,3,0.8266,0.1175,1.63e-17
+tuqtl,blueprint_txrev_neutrophil_ensg00000140575_grp_1_contained_enst00000558957,ENSG00000140575.grp_1.contained.ENST00000558957,SuSie,3,0.7801,0.1256,5.27e-13
+tuqtl,blueprint_txrev_monocyte_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,2,0.7506,0.1994,2.72e-15
+tuqtl,gtex-v10_txrev_adipose_subcutaneous_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,2,0.7318,0.2342,5.22e-22
+tuqtl,gtex-v10_txrev_skin_not_sun_exposed_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,16,0.6936,0.1938,1.19e-18
+tuqtl,gtex-v10_txrev_lung_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,30,0.5075,0.0429,7.12e-22
+tuqtl,gtex-v10_txrev_colon_transverse_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,89,0.1628,0.2554,2.57e-7
+tuqtl,gtex-v10_txrev_pancreas_ensg00000140575_grp_1_contained_enst00000558957,ENSG00000140575.grp_1.contained.ENST00000558957,SuSie,69,0.0076,0.0031,5.09e-7
+tuqtl,blueprint_txrev_t-cell_ensg00000140575_grp_1_contained_enst00000558491,ENSG00000140575.grp_1.contained.ENST00000558491,SuSie,80,0.0075,0,3.78e-9
+tuqtl,twinsuk_txrev_lcl_ensg00000140575_grp_1_contained_enst00000268182,ENSG00000140575.grp_1.contained.ENST00000268182,SuSie,95,0.0027,0.002,6.39e-9

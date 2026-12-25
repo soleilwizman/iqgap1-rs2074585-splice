@@ -1,0 +1,309 @@
+# IQGAP1 rs2074585: code for Test 2 (decay block, E-MTAB-9330) and for allele-specific expression (Geuvadis).
+# Order for Test 2: probes.json -> run_scan (scan_fastq.py) on the ENA FASTQ list -> analysis.
+# The first pass over E-MTAB-9330 used the same scanner without the byte-range and read-count checks; every file was then checked against ENA's read count, and the one that failed was re-read with the version below.
+
+########## test2_rules.md
+# Test 2 rules (fixed 2026-12-24, before counting)
+Data: E-MTAB-9330 (Flp-In T-REx 293; 24 samples). Fragments counted by exact match: last 20 nt of IQGAP1 exon 16, then 12 nt.
+Upstream share = upstream / (upstream + normal) junction fragments.
+Primary contrast: NMD blocked (SMG7 knockout + SMG5 or SMG6 knockdown, 12 samples) against control (wild type + luciferase siRNA, 3 samples).
+Other groups (SMG7 knockout + luciferase; wild type + SMG5 knockdown) are reported but are not in the primary contrast.
+Genotype first: unspliced reads over chr15:90466252. No G reads among 10 or more, and no upstream reads: the line has no G allele, test cannot run (inconclusive).
+Positive controls: poison-exon share of SRSF3, SRSF6, SRSF7, TRA2B must rise in the same contrast. If they do not, inconclusive.
+G present, controls rise, upstream share rises (one-sided, sample level, p < 0.05): NMD claim supported.
+G present, controls rise, upstream share does not rise: NMD claim not supported.
+
+
+########## probes.json (anchor = last 20 nt of the donor exon; classes = the next 12 nt)
+{
+ "IQGAP1_E16": {
+  "anchor": "CACCCAAGAAGCACAGAAGT",
+  "classes": {
+   "upstream": "TTCTTTCCCGAA",
+   "normal": "TTGCCTTAGGAA",
+   "unspliced": "GTATGTATCACC"
+  }
+ },
+ "IQGAP1_geno": {
+  "anchor": "TCTAAACTATTCTGGTAACA",
+  "classes": {
+   "G": "GTTCTTTCCCGA",
+   "A": "ATTCTTTCCCGA"
+  }
+ },
+ "SRSF3_donor": {
+  "anchor": "AGTCCTCCACCTCGTCGCAG",
+  "classes": {
+   "poison": "AGTCACCATCAT",
+   "normal": "ATCTCCAAGAAG"
+  }
+ },
+ "SRSF6_donor": {
+  "anchor": "CTACAGCTACGGAAGCCGCA",
+  "classes": {
+   "poison": "TGACCAATGGGG",
+   "normal": "GTGGTGGAGGTG"
+  }
+ },
+ "SRSF7_donor": {
+  "anchor": "AGCCGGCGAAGAAGAAGCAG",
+  "classes": {
+   "poison": "GTTTCTTCGTTT",
+   "normal": "GTCACGGTCTAG"
+  }
+ },
+ "TRA2B_donor": {
+  "anchor": "AGCAGAACTACGGCGAGCGG",
+  "classes": {
+   "poison": "GTTAATGTTGAA",
+   "normal": "GAATCCCGTTCT"
+  }
+ }
+}
+
+########## scan_fastq.py
+
+import os, ssl, json, time, zlib, sys, urllib.request, subprocess, traceback
+from concurrent.futures import ThreadPoolExecutor
+def run_scan(OUT, jobs, P, threads=12):
+    os.makedirs(OUT, exist_ok=True)
+    try: subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())])
+    except Exception: pass
+    try:
+        import certifi; CTX = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        from pip._vendor import certifi; CTX = ssl.create_default_context(cafile=certifi.where())
+    comp = bytes.maketrans(b"ACGTN", b"TGCAN"); pats = []
+    for name, v in P.items():
+        a = v["anchor"].encode(); pats.append((name, "+", a)); pats.append((name, "-", a.translate(comp)[::-1]))
+    K = 4096
+    def attempt(tag, url, size, expect):
+        hf = open(os.path.join(OUT, tag + ".hits.jsonl"), "w"); progf = os.path.join(OUT, tag + ".progress.json")
+        st = dict(d=zlib.decompressobj(31), off=0, tail=b"", skip=0, lines=0, hits={}, pend=[], plen=0, t0=time.time(), retries=0)
+        def inflate(raw):
+            o = []
+            while raw:
+                if st["d"].eof: st["d"] = zlib.decompressobj(31)
+                o.append(st["d"].decompress(raw)); raw = st["d"].unused_data if st["d"].eof else b""
+            return b"".join(o)
+        def process(final=False):
+            buf = st["tail"] + b"".join(st["pend"]); st["pend"] = []; st["plen"] = 0
+            safe = len(buf) if final else buf.rfind(b"\n") + 1; skip = st["skip"]
+            if safe <= skip: st["tail"] = buf; return
+            st["lines"] += buf.count(b"\n", skip, safe)
+            for name, o, p in pats:
+                i = buf.find(p, skip, safe)
+                while i != -1:
+                    ls = buf.rfind(b"\n", 0, i) + 1; le = buf.find(b"\n", i); le = len(buf) if le == -1 else le; hs = buf.rfind(b"\n", 0, max(ls - 1, 0)) + 1
+                    hf.write(json.dumps({"a": name, "o": o, "id": buf[hs:max(ls - 1, hs)].decode("ascii", "replace"), "seq": buf[ls:le].decode("ascii", "replace")}) + "\n")
+                    st["hits"][name] = st["hits"].get(name, 0) + 1; i = buf.find(p, i + 1, safe)
+            cut = max(0, safe - K); st["tail"] = buf[cut:]; st["skip"] = safe - cut
+        def save(state="running"):
+            hf.flush(); json.dump(dict(tag=tag, state=state, off=st["off"], size=size, reads=st["lines"] // 4, expect=expect, hits=st["hits"], retries=st["retries"], secs=round(time.time() - st["t0"]), t=time.time()), open(progf + ".tmp", "w")); os.replace(progf + ".tmp", progf)
+        fail_since = None; last = 0; wait = 3
+        while st["off"] < size:
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": "bytes=%d-" % st["off"]}), timeout=90, context=CTX); cr = r.headers.get("Content-Range") or ""
+                if r.status != 206 or not cr.startswith("bytes %d-" % st["off"]) or not cr.endswith("/%d" % size): r.close(); raise IOError("unexpected range answer: %s %s" % (r.status, cr))
+            except Exception as e:
+                st["retries"] += 1; fail_since = fail_since or time.time()
+                if time.time() - fail_since > 3 * 3600: raise
+                time.sleep(wait); wait = min(60, wait * 1.5); continue
+            try:
+                while True:
+                    raw = r.read(1 << 17)
+                    if not raw: break
+                    fail_since = None; wait = 3; data = inflate(raw)      # a decompression error ends this attempt
+                    st["off"] += len(raw); st["pend"].append(data); st["plen"] += len(data)
+                    if st["plen"] >= (4 << 20): process()
+                    if time.time() - last > 60: save(); last = time.time()
+            except zlib.error: raise
+            except (OSError, EOFError, ValueError): st["retries"] += 1; time.sleep(3)
+            finally:
+                try: r.close()
+                except Exception: pass
+        process(final=True); ok = st["d"].eof and st["lines"] // 4 == expect; save("done" if ok else "mismatch"); hf.close()
+        if ok: os.replace(progf, os.path.join(OUT, tag + ".done.json"))
+        return ok, st["lines"] // 4
+    def one(j):
+        tag = j["tag"]
+        if os.path.exists(os.path.join(OUT, tag + ".done.json")): return tag, "already done"
+        msg = "FAILED"
+        for k in range(3):
+            try:
+                ok, reads = attempt(tag, j["url"], j["size"], j["reads"]); msg = "done reads=%d" % reads if ok else "MISMATCH reads=%d expected=%d" % (reads, j["reads"])
+                if ok: break
+            except Exception as e: msg = "FAILED " + repr(e)[:150]; open(os.path.join(OUT, tag + ".error.txt"), "w").write(traceback.format_exc())
+        return tag, msg
+    print("files:", len(jobs), "GB:", round(sum(j["size"] for j in jobs) / 1e9, 1), flush=True)
+    with ThreadPoolExecutor(threads) as ex:
+        for tag, msg in ex.map(one, jobs): print(time.strftime("%H:%M"), tag, msg, flush=True)
+    print("ALL DONE", flush=True)
+
+
+########## test2_analysis.py
+
+import os, json, glob, numpy as np, pandas as pd
+from scipy.stats import mannwhitneyu, t as tdist
+OUT = "ena_scan"                                   # folder written by run_scan
+P = json.load(open("probes.json")); ena = pd.read_csv("ena_files.tsv", sep="\t"); meta = pd.read_csv("meta.csv")   # meta: run, line, sirna, group
+comp = str.maketrans("ACGTN", "TGCAN"); rc = lambda s: s.translate(comp)[::-1]
+def load_scan():
+    pr = pd.DataFrame([json.load(open(f)) for f in glob.glob(OUT + "/*.done.json")]); hits = []
+    for tag in pr.tag:
+        for line in open(os.path.join(OUT, tag + ".hits.jsonl")):
+            h = json.loads(line); h["tag"] = tag; h["run"] = tag.split("_")[0]; hits.append(h)
+    return pr, pd.DataFrame(hits)
+def classify(h):                                    # which 12 bases follow the 20-base anchor
+    s = h["seq"] if h["o"] == "+" else rc(h["seq"]); a = P[h["a"]]["anchor"]; d = s[s.find(a) + len(a):]
+    if len(d) < 12: return "short"
+    for k, v in P[h["a"]]["classes"].items():
+        if d.startswith(v): return k
+    return "other"
+pr, H = load_scan()
+ver = pr.assign(run=pr.tag.str[:10]).merge(ena[["run_accession", "read_count"]], left_on="run", right_on="run_accession")
+ver = ver[ver.reads == ver.read_count]              # keep only files whose read count equals ENA's
+H = H[H.tag.isin(set(ver.tag))].copy(); H["cls"] = H.apply(classify, axis=1); H = H.merge(meta, on="run")
+H["frag"] = H["id"].apply(lambda s: s.split()[1].rsplit("/", 1)[0])    # one count per fragment
+F = H.drop_duplicates(["run", "frag", "a", "cls"])
+t = F[F.a == "IQGAP1_E16"].groupby(["run", "cls"]).size().unstack(fill_value=0).reset_index().merge(meta, on="run")
+t["share"] = 100 * t.upstream / (t.upstream + t.normal)
+b = t[t.group == "blocked"].share; c = t[t.group == "control"].share
+print(mannwhitneyu(b, c, alternative="greater"), (b > c.max()).sum(), "of", len(b))
+print(t.groupby("group")[["upstream", "normal"]].sum())
+
+
+########## ase_rules.md
+# Allele-specific expression of IQGAP1 (rules fixed 2026-12-24, before counting)
+Data: Geuvadis LCL RNA-seq (E-GEUV-1 BAMs, GRCh37), 1000 Genomes phase 3 phased genotypes.
+Sites: biallelic SNVs inside exons of ENST00000268182 (UTRs included) at which a person is heterozygous.
+Reads: primary, not duplicate, base quality >= 20 at the site; one count per fragment; mates that disagree are dropped.
+Unit: a person heterozygous at rs2074585 with >= 30 informative fragments. f = fragments on the G haplotype / all informative fragments.
+Primary: median f across people, two-sided Wilcoxon signed-rank against 0.5; allelic ratio G/A = pooled f / (1 - f).
+Reference-bias checks: (a) sites where the reference base sits on the G haplotype and sites where it sits on the A haplotype, separately; a real cis effect shows in both. (b) alt fraction at the same sites in people homozygous at rs2074585.
+Reading: ratio >= 0.97 or interval includes 1: no detectable cis effect in LCLs. 0.85 to 0.97: the size splicing plus decay could produce. Below 0.85: more than the splice route can explain, so another cis variant must contribute.
+
+
+########## slicer.py (remote BAM region reader; reproduces Test 1's counts for HG00096: 1 upstream, 105 normal)
+
+import struct, zlib, time, urllib.request, urllib.error
+def rget(url, a, b, ctx, tries=14):
+    """Bytes a..b inclusive, checked against Content-Range; retried."""
+    wait = 1.5
+    for k in range(tries):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": "bytes=%d-%d" % (a, b)}), timeout=60, context=ctx)
+            cr = r.headers.get("Content-Range") or ""; data = r.read(); r.close()
+            if r.status != 206 or not cr.startswith("bytes %d-" % a): raise IOError("range answer %s %s" % (r.status, cr))
+            total = int(cr.rsplit("/", 1)[1]); want = min(b, total - 1) - a + 1
+            if len(data) != want: raise IOError("short read %d of %d" % (len(data), want))
+            return data
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 403, 416): raise
+            err = e
+        except Exception as e: err = e
+        time.sleep(wait); wait = min(20, wait * 1.6)
+    raise err
+def bgzf_blocks(buf):
+    """Yield (offset_in_buf, data) for each whole BGZF block in buf."""
+    i = 0; n = len(buf)
+    while i + 18 <= n:
+        if buf[i:i+4] != b"\x1f\x8b\x08\x04": raise IOError("not a BGZF block at %d" % i)
+        xlen = struct.unpack_from("<H", buf, i + 10)[0]; j = i + 12; bsize = None
+        while j < i + 12 + xlen:
+            si1, si2, slen = buf[j], buf[j+1], struct.unpack_from("<H", buf, j + 2)[0]
+            if si1 == 66 and si2 == 67: bsize = struct.unpack_from("<H", buf, j + 4)[0] + 1
+            j += 4 + slen
+        if bsize is None or i + bsize > n: break
+        yield i, zlib.decompress(buf[i + 12 + xlen:i + bsize - 8], -15); i += bsize
+def bam_refs(url, ctx):
+    buf = rget(url, 0, 1048575, ctx); data = b"".join(d for _, d in bgzf_blocks(buf))
+    assert data[:4] == b"BAM\x01"; lt = struct.unpack_from("<i", data, 4)[0]; p = 8 + lt; nref = struct.unpack_from("<i", data, p)[0]; p += 4; names = []
+    for _ in range(nref):
+        ln = struct.unpack_from("<i", data, p)[0]; names.append(data[p+4:p+4+ln-1].decode()); p += 4 + ln + 4
+    return names
+def reg2bins(beg, end):
+    end -= 1; bins = [0]
+    for sh, off in ((26, 1), (23, 9), (20, 73), (17, 585), (14, 4681)): bins += list(range(off + (beg >> sh), off + (end >> sh) + 1))
+    return set(bins)
+def bai_chunks(bai, tid, beg, end):
+    assert bai[:4] == b"BAI\x01"; p = 8; want = reg2bins(beg, end)
+    for t in range(tid + 1):
+        nbin = struct.unpack_from("<i", bai, p)[0]; p += 4; ch = []
+        for _ in range(nbin):
+            b, nc = struct.unpack_from("<Ii", bai, p); p += 8
+            if t == tid and b in want: ch += [struct.unpack_from("<QQ", bai, p + 16 * c) for c in range(nc)]
+            p += 16 * nc
+        nint = struct.unpack_from("<i", bai, p)[0]; p += 4
+        if t == tid:
+            w = beg >> 14; lo = struct.unpack_from("<Q", bai, p + 8 * w)[0] if w < nint else 0
+        p += 8 * nint
+    ch = sorted(c for c in ch if c[1] > lo); out = []
+    for a, b in ch:
+        a = max(a, lo)
+        if out and (a >> 16) - (out[-1][1] >> 16) < 262144: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return out
+SEQ = "=ACMGRSVTWYHKDBN"
+def bam_region(url, bai, tid, beg, end, ctx):
+    """Yield records overlapping [beg, end) (0-based) on reference tid: dict(name, flag, pos, cigar, seq_raw, qual, l_seq)."""
+    for va, vb in bai_chunks(bai, tid, beg, end):
+        ca, cb = va >> 16, vb >> 16; buf = rget(url, ca, cb + 65535, ctx); parts = []; starts = {}; tot = 0
+        for off, d in bgzf_blocks(buf): starts[off] = tot; parts.append(d); tot += len(d)
+        data = b"".join(parts); p = starts[0] + (va & 0xFFFF); stop = (starts.get(cb - ca, tot) + (vb & 0xFFFF)) if (cb - ca) in starts else tot
+        while p + 4 <= stop and p + 4 <= len(data):
+            bs = struct.unpack_from("<i", data, p)[0]
+            if p + 4 + bs > len(data): break
+            rid, pos, lrn, mapq, _bin, ncig, flag, lseq = struct.unpack_from("<iiBBHHHi", data, p + 4); q = p + 36
+            if rid != tid or pos >= end:
+                if rid > tid or (rid == tid and pos >= end): break
+                p += 4 + bs; continue
+            name = data[q:q + lrn - 1]; q += lrn; cig = struct.unpack_from("<%dI" % ncig, data, q); q += 4 * ncig
+            sraw = data[q:q + (lseq + 1) // 2]; q += (lseq + 1) // 2; qual = data[q:q + lseq]
+            rend = pos + sum(c >> 4 for c in cig if (c & 15) in (0, 2, 3, 7, 8))
+            if rend > beg: yield dict(name=name, flag=flag, pos=pos, cigar=[(c & 15, c >> 4) for c in cig], sraw=sraw, qual=qual, lseq=lseq, mapq=mapq)
+            p += 4 + bs
+def base_at(rec, site0):
+    """Base and quality at 0-based reference position, or None if the read skips it."""
+    r = rec["pos"]; qi = 0
+    for op, ln in rec["cigar"]:
+        if op in (0, 7, 8):
+            if r <= site0 < r + ln:
+                i = qi + site0 - r; b = rec["sraw"][i >> 1]; return SEQ[(b >> 4) if i % 2 == 0 else (b & 15)], rec["qual"][i]
+            r += ln; qi += ln
+        elif op in (2, 3):
+            if r <= site0 < r + ln: return None
+            r += ln
+        elif op in (1, 4): qi += ln
+    return None
+
+
+########## ase_count.py (outline of the counting job)
+
+# per person: read the BAM index, the header, then IQGAP1 records; count bases at that person's heterozygous exonic sites
+#   for r in bam_region(url, bai, tid, min(sites) - 1, max(sites), ctx):
+#       skip unmapped, secondary, QC-fail, duplicate, supplementary (flag & 0x4|0x100|0x200|0x400|0x800)
+#       b = base_at(r, site - 1); keep if quality >= 20; one call per fragment name; mates that disagree are dropped
+# sites: biallelic SNVs in exons of ENST00000268182 (GRCh37 = GRCh38 + 543,232 at this locus), heterozygous in 1000 Genomes phase 3
+# genotypes: ALL.chr15.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz (1000 Genomes FTP), read by region with pysam
+
+
+########## ase_analysis.py
+
+# C: one row per person and site with ref, alt counts, the rs2074585 genotype and which allele sits on the G haplotype
+H_ = C[C.doseA == 1]                               # people heterozygous at rs2074585
+P_ = H_.groupby("person").agg(nG=("nG", "sum"), nA=("nA", "sum")); P_["n"] = P_.nG + P_.nA; Q = P_[P_.n >= 30]; Q["f"] = Q.nG / Q.n
+from scipy.stats import wilcoxon
+print(Q.f.median(), wilcoxon(Q.f - 0.5), Q.nG.sum() / Q.n.sum())      # primary
+# interval: bootstrap over people (4,000 draws) of sum(nG) / sum(n)
+# checks: the same by ref_on_G True / False; reference fraction per site in rs2074585 homozygotes
+
+
+########## mage_rules.md (replication in progress)
+# MAGE replication (rules fixed 2026-12-24, before counting)
+Data: MAGE LCL RNA-seq (PRJNA851328, reads from ENA), 1000 Genomes 30x phased genotypes (GRCh38) for rs2074585 and the insertion rs59240733.
+People: all 15 whose allele counts at the two variants differ, plus 10 people per rs2074585 genotype whose counts agree (seeded draw, people absent from Geuvadis first).
+Counting: as in Test 2 (last 20 nt of exon 16, then 12 nt of the upstream product or of exon 17; one count per fragment).
+Reading: if rs2074585 controls the site, upstream fragments appear only in G carriers, whatever the insertion genotype; people with A/A at rs2074585 have none even when they carry a non-insertion allele.
+If the insertion controlled it, G/A people with two insertion copies would have none, and A/A people with one insertion copy would have some.
+Agreeing people give the rate per genotype in this cohort. Few reads are expected in the 15, so a small count is reported as such.
