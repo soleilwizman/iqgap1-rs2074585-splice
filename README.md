@@ -27,18 +27,6 @@
 | `individual_level_reanalysis.py` | `data/rna/individual_level_summary.csv` and `data/rna/iqgap1_ase_per_site.csv`. Repeats the RNA tests with people, not reads, as the unit: Fisher exact tests on people, shuffles of the carrier labels, bootstrap over people, a beta-binomial fit of the G/G to G/A ratio, exact intervals for the decay block, allele-specific expression site by site, and 95% intervals for the FinnGen odds ratios. Run `python3 code/individual_level_reanalysis.py` (seed 20261224, about 80 seconds). |
 | `make_figures_1_3_8.py` | Figures 1, 3 and 8, from the tables in `data/`. Run `python3 code/make_figures_1_3_8.py`. The four SpliceAI values in Figure 3a are typed into the script. |
 
-## Counts to check against the paper
-
-- Geuvadis: 459 people, 63 upstream reads (45 in G/G, 18 in G/A, 0 in A/A).
-- Geuvadis by person: 27 of 86 G/G, 18 of 173 G/A and 0 of 200 A/A people have at least one upstream read.
-- Decay block: 1 of 441 junction fragments upstream in controls, 97 of 2,768 with decay blocked.
-- MAGE: 39 people, 15 whose allele counts at the two variants differ and 24 whose counts agree.
-
-## Not in this repository yet
-
-- The full table of 662 scored variants and the SpliceAI and Pangolin screen code.
-- The MAGE counting script (it reuses the scanner in `iqgap1_test2_and_ase_code.txt`).
-- An image file for Figure 2, which is a diagram drawn in the manuscript itself.
 
 ## Data sources
 
