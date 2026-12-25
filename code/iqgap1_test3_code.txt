@@ -1,0 +1,122 @@
+########## pull2.py
+import pysam,os,sys,time,subprocess,csv,concurrent.futures as F
+B='https://ftp.ebi.ac.uk/biostudies/fire/E-GEUV-/001/E-GEUV-1/Files/E-GEUV-1/processed/'
+if len(sys.argv)>1:
+    n=sys.argv[1];bai=f'gene/{n}.bai';out=f'gene/{n}.bam'
+    b=pysam.AlignmentFile(B+n+'.bam',index_filename=bai);o=pysam.AlignmentFile(out+'.t','wb',template=b)
+    for r in b.fetch('chr15',90931000,91046000): o.write(r)
+    o.close();os.rename(out+'.t',out);os._exit(0)
+def go(n):
+    bai=f'gene/{n}.bai'
+    for k in range(12):
+        if os.path.exists(f'gene/{n}.bam'): break
+        if not os.path.exists(bai):
+            if subprocess.run(['curl','-sSL','--fail','-m','120',B+n+'.bam.bai','-o',bai+'.t'],capture_output=True).returncode: time.sleep(4);continue
+            os.rename(bai+'.t',bai)
+        try: subprocess.run([sys.executable,'pull2.py',n],capture_output=True,timeout=150)
+        except subprocess.TimeoutExpired: pass
+        time.sleep(1)
+    ok=os.path.exists(f'gene/{n}.bam')
+    if ok and os.path.exists(bai): os.remove(bai)
+    return n,ok
+R=[r for r in csv.DictReader(open('per_sample.csv'))]
+A0=R
+R=sorted((r for r in A0 if r['A']=='1'),key=lambda r:r['ins']=='1')+[r for r in A0 if r['A']=='0']+[r for r in A0 if r['A']=='2' and r['pop']!='Yoruba']+[r for r in A0 if r['A']=='2' and r['pop']=='Yoruba']
+with F.ThreadPoolExecutor(4) as ex:
+    for i,(n,ok) in enumerate(ex.map(go,[r['assay'] for r in R])):
+        if not ok: print('FAIL',n,flush=True)
+        if i%20==0: print(i,time.strftime('%X'),flush=True)
+print('DONE')
+########## ase.py
+import pysam,pandas as pd,numpy as np,os,collections,statsmodels.api as sm,re
+d=pd.read_csv('per_sample.csv').set_index('ind')
+H=None;S={}
+for l in open('gene.vcf'):
+    f=l.rstrip('\n').split('\t')
+    if l[0]=='#':H=f[9:];continue
+    if len(f[3])!=1 or len(f[4])!=1:continue
+    pos=int(f[1]);ex=bool(re.search(r'SYNONYMOUS_CODON|PRIME_UTR|STOP_',f[7])) or pos==91009484
+    if ex:S[pos]=(f[3],f[4],dict(zip(H,(x.split(':')[0] for x in f[9:]))))
+snp=S.pop(91009484)[2]
+rows=[]
+for ind,r in d.iterrows():
+    p=f'gene/{r.assay}.bam'
+    if not os.path.exists(p):continue
+    g=snp[ind]
+    het=[s for s in S if S[s][2].get(ind) in('0|1','1|0')]
+    if not het or (g in('0/1','1/0')):continue
+    try:b=pysam.AlignmentFile(p,check_sq=False);R=[x for x in b.fetch(until_eof=True) if not(x.is_unmapped or x.is_secondary or x.is_duplicate)]
+    except Exception as e:print('bad',ind,e);continue
+    hs=set(het);C={s:collections.defaultdict(set) for s in het}
+    for x in R:
+        if not x.query_sequence:continue
+        q=0;p0=x.reference_start;m=x.query_qualities
+        for o,l in x.cigartuples:
+            if o in(0,7,8):
+                for s in het:
+                    if p0<s<=p0+l:
+                        i=q+s-1-p0
+                        if m is None or m[i]>=20:C[s][x.query_sequence[i]].add(x.query_name)
+                p0+=l;q+=l
+            elif o in(2,3):p0+=l
+            elif o in(1,4):q+=l
+    for s in het:
+        ref,alt,G=S[s];dup=C[s][ref]&C[s][alt];a=len(C[s][ref]-dup);c=len(C[s][alt]-dup)
+        # sign +1: G allele on same copy as ref base
+        sg=0
+        if g in('0|1','1|0'): sg=1 if g==G[ind] else -1
+        rows.append((ind,r['pop'],r.A,r.ins,g,s,a,c,sg))
+t=pd.DataFrame(rows,columns='ind pop A ins gt pos ref alt sign'.split());t.to_csv('ase_raw.csv',index=False)
+t=t[t.ref+t.alt>=10]
+def an(t,lab):
+    ok=[s for s,x in t.groupby('pos') if (x.sign!=0).any() and ((x.sign==0).any() or x.sign.nunique()>1)]
+    u=t[t.pos.isin(ok)];X=pd.get_dummies(u.pos).astype(float);X['sign']=u.sign.values
+    m=sm.GLM(u[['ref','alt']].values,X.values,family=sm.families.Binomial()).fit(cov_type='cluster',cov_kwds=dict(groups=pd.factorize(u.ind)[0]))
+    b,se=m.params[-1],m.bse[-1];lo,hi=b-1.96*se,b+1.96*se
+    print(f"{lab}: people G/A {u[u.sign!=0].ind.nunique()}, controls {u[u.sign==0].ind.nunique()}, sites {len(ok)}, fragments G/A {int(u[u.sign!=0][['ref','alt']].sum().sum())} | G copy / A copy = {np.exp(b):.3f} ({np.exp(lo):.3f}-{np.exp(hi):.3f}) p={m.pvalues[-1]:.2g}")
+    return u
+if __name__=='__main__':
+    print(t.groupby('pos').apply(lambda x:pd.Series(dict(nTest=(x.sign!=0).sum(),plus=(x.sign==1).sum(),minus=(x.sign==-1).sum(),nCtl=(x.sign==0).sum(),depth=(x.ref+x.alt).median(),refTest=round(x[x.sign!=0].ref.sum()/max(1,(x[x.sign!=0].ref+x[x.sign!=0].alt).sum()),3),refCtl=round(x[x.sign==0].ref.sum()/max(1,(x[x.sign==0].ref+x[x.sign==0].alt).sum()),3)))).query('nTest+nCtl>=3').to_string())
+    an(t,'all sites');
+    for s in t.pos.value_counts().index[:5]:
+        try:an(t[t.pos==s],str(s))
+        except Exception as e:print(s,'n/a',e)
+########## stress.py
+import pandas as pd,numpy as np,warnings;warnings.filterwarnings('ignore')
+from ase import *
+t=pd.read_csv('ase_raw.csv');t=t[t.ref+t.alt>=10]
+an(t,'main');an(t[t['pop']!='Yoruba'],'European people only');an(t[(t.sign!=0)|(t.A==2)],'controls A/A only');an(t[(t.sign!=0)|(t.A==0)],'controls G/G only')
+an(t[t.pos>91009500],'sites after exon 17 start');an(t[t.pos<91043000],'coding sites only')
+an(t[t.ins.where(t.A==1,1)==1],'G/A also het for insertion')
+u=t.copy();u['lr']=np.log((u.ref+.5)/(u.alt+.5));u['w']=1/(1/(u.ref+.5)+1/(u.alt+.5))
+bias=u[u.sign==0].groupby('pos').apply(lambda x:(x.lr.mean()));n=u[u.sign==0].groupby('pos').size();good=n[n>=20].index
+v=u[u.pos.isin(good)].copy();v['adj']=v.lr-v.pos.map(bias)
+def per(v,s): return v.assign(z=v.adj*s).groupby('ind').apply(lambda x:np.average(x.z,weights=np.minimum(x.w,50)))
+T=v[v.sign!=0];P=per(T,T.sign);print('person-level: n',len(P),'mean ratio',np.exp(P.mean()),'share of people with G lower',(P<0).mean())
+rng=np.random.default_rng(1);C=v[v.sign==0];cid=C.ind.unique();tid=P.index;bs=[]
+for _ in range(2000):
+    ci=pd.Series(rng.choice(cid,len(cid))).value_counts();bb=C.assign(k=C.ind.map(ci).fillna(0)).groupby('pos').apply(lambda x:np.average(x.lr,weights=x.k) if x.k.sum() else np.nan)
+    z=T.assign(z=(T.lr-T.pos.map(bb))*T.sign);q=z.groupby('ind').apply(lambda x:np.average(x.z,weights=np.minimum(x.w,50)));bs.append(q.loc[rng.choice(tid,len(tid))].mean())
+print('bootstrap ratio 95%',np.exp(np.nanpercentile(bs,[2.5,50,97.5])))
+# permutation: label test/control within site-set using signed effect; shuffle case status between people
+sg=v[v.sign!=0].groupby('pos').sign.agg(lambda x:1 if x.mean()>0 else -1)
+w=v.assign(z=v.lr*v.pos.map(sg));w['cs']=(w.sign!=0);w=w[(w.sign==0)|(w.sign==w.pos.map(sg))]
+def st(w,cs):
+    a=w.assign(cs=w.ind.map(cs));m=a.groupby(['pos','cs']).z.mean().unstack();k=a[a.cs].groupby('pos').size();return np.average((m[True]-m[False]),weights=k.reindex(m.index))
+cs=w.groupby('ind').cs.first();ob=st(w,cs);nl=[st(w,pd.Series(rng.permutation(cs.values),cs.index)) for _ in range(5000)]
+print('shuffle: observed',np.exp(ob),'p',(1+sum(abs(x)>=abs(ob) for x in nl))/5001)
+D=pd.read_csv('per_sample.csv').set_index('ind')
+print('SNP het by insertion dose:');X=pd.DataFrame(dict(r=P,ins=D.ins.reindex(P.index)));print(X.groupby('ins').r.agg(['size','mean','sem']).assign(ratio=lambda x:np.exp(x['mean'])))
+y=pd.read_csv('ase_raw.csv');iv={l.split('\t')[1]:l.rstrip().split('\t') for l in open('two.vcf')}
+h=iv['POS'];g=dict(zip(h[9:],[x.split(':')[0] for x in iv['91037534'][9:]]))
+G={}
+import re
+for l in open('gene.vcf'):
+    f=l.rstrip().split('\t')
+    if l[0]=='#':H=f;continue
+    if f[1].isdigit() and int(f[1]) in good and len(f[3])==1:G[int(f[1])]=dict(zip(H[9:],[x.split(':')[0] for x in f[9:]]))
+z=v[(v.sign==0)&v.ind.map(lambda i:g[i] in('0|1','1|0'))].copy()
+z['s']=[1 if g[i]!=G[p][i] else -1 for i,p in zip(z.ind,z.pos)]   # +1: ref base on the no-insertion copy
+if len(z):
+    q=per(z,z.s);print('insertion-only het: no-insertion / insertion copy',q.map(np.exp).round(3).to_dict())
+P.to_csv('ase_person.csv');print(good.tolist())

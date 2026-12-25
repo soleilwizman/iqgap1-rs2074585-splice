@@ -1,0 +1,76 @@
+test,quantity,value
+Geuvadis,G/G: people,86
+Geuvadis,G/G: people with at least one upstream read,27
+Geuvadis,G/G: upstream / all junction reads,45 / 8969
+Geuvadis,G/G: median junction reads per person,104.5
+Geuvadis,G/G: pooled upstream share % (bootstrap 95% over people),0.502 (0.335 to 0.686)
+Geuvadis,G/G: leave-one-person-out range of share %,0.462 to 0.516
+Geuvadis,G/G: most upstream reads in one person; share of upstream reads from top 3 people,4; 0.22
+Geuvadis,G/A: people,173
+Geuvadis,G/A: people with at least one upstream read,18
+Geuvadis,G/A: upstream / all junction reads,18 / 19411
+Geuvadis,G/A: median junction reads per person,107.0
+Geuvadis,G/A: pooled upstream share % (bootstrap 95% over people),0.093 (0.055 to 0.135)
+Geuvadis,G/A: leave-one-person-out range of share %,0.088 to 0.094
+Geuvadis,G/A: most upstream reads in one person; share of upstream reads from top 3 people,1; 0.17
+Geuvadis,A/A: people,200
+Geuvadis,A/A: people with at least one upstream read,0
+Geuvadis,A/A: upstream / all junction reads,0 / 29193
+Geuvadis,A/A: median junction reads per person,133.5
+Geuvadis,A/A: pooled upstream share % (bootstrap 95% over people),0.000 (0.000 to 0.000)
+Geuvadis,A/A: leave-one-person-out range of share %,0.000 to 0.000
+Geuvadis,A/A: most upstream reads in one person; share of upstream reads from top 3 people,0; 0.00
+Geuvadis,"people with any upstream read, G carriers vs A/A (Fisher exact, two-sided)","45 of 259 vs 0 of 200, p = 1.22e-12"
+Geuvadis,"permutation of carrier labels across people (20,000), one-sided p",5.0e-05
+Geuvadis,"same permutation within population, one-sided p",5.0e-05
+Geuvadis,"same permutation within sequencing lab, one-sided p",5.0e-05
+Geuvadis,"Europeans only: people with any upstream read, G carriers vs A/A (Fisher exact)","45 of 259 vs 0 of 111, p = 3.89e-08"
+Geuvadis,"G/G to G/A ratio of upstream share, beta-binomial (profile 95%)",4.95 (2.82 to 24.06)
+Geuvadis,beta-binomial overdispersion phi (large = close to binomial),1053.2
+Geuvadis,"likelihood-ratio p, ratio = 2 (one G copy doubles to two)",2.71e-03
+Geuvadis,"likelihood-ratio p, ratio = 1",1.67e-07
+Geuvadis,"G/G to G/A ratio, bootstrap 95% over people",3.11 to 10.02
+Geuvadis,two insertion copies: G/A people with any upstream read vs A/A people (Fisher exact on people),"2 of 8 vs 0 of 199, p = 0.001"
+Geuvadis,two insertion copies: upstream reads per G/A person,"[1, 1, 0, 0, 0, 0, 0, 0]"
+Geuvadis,two insertion copies: junction reads per G/A person,"[209, 171, 135, 130, 103, 73, 55, 38]"
+MAGE,G/G: people; with any upstream fragment; upstream / all,10; 5; 6 / 1298
+MAGE,G/G: pooled share % (bootstrap 95% over people),0.462 (0.169 to 0.741)
+MAGE,G/A: people; with any upstream fragment; upstream / all,19; 9; 14 / 3517
+MAGE,G/A: pooled share % (bootstrap 95% over people),0.398 (0.204 to 0.619)
+MAGE,A/A: people; with any upstream fragment; upstream / all,10; 0; 0 / 1922
+MAGE,A/A: pooled share % (bootstrap 95% over people),0.000 (0.000 to 0.000)
+MAGE,"all 39: people with any upstream fragment, G carriers vs A/A (Fisher exact on people)","14 of 29 vs 0 of 10, p = 6.64e-03"
+MAGE,"all 39: permutation of carrier labels across people, one-sided p",1.0e-04
+MAGE,"37 people not in Geuvadis: people with any upstream fragment, G carriers vs A/A (Fisher exact on people)","13 of 27 vs 0 of 10, p = 6.70e-03"
+MAGE,"37 people not in Geuvadis: permutation of carrier labels across people, one-sided p",4.0e-04
+MAGE,G/A people with two insertion copies vs A/A: people with any upstream fragment (Fisher exact on people),"4 of 11 vs 0 of 10, p = 0.0902"
+MAGE,"same two groups: permutation across people, one-sided p",3.5e-03
+MAGE,G/A people with two insertion copies: upstream fragments per person,"[3, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0]"
+MAGE,"G/G to G/A ratio of upstream share, beta-binomial",1.16
+Decay block,control: samples; upstream / all fragments; share %,3; 1 / 441; 0.23
+Decay block,WT + SMG5 KD: samples; upstream / all fragments; share %,3; 1 / 455; 0.22
+Decay block,KO only: samples; upstream / all fragments; share %,6; 9 / 866; 1.04
+Decay block,blocked: samples; upstream / all fragments; share %,12; 97 / 2768; 3.50
+Decay block,"fold rise, blocked over control (exact conditional 95%, fragments pooled)",15.5 (2.7 to 617)
+Decay block,"exact permutation p over samples (all 455 ways to pick 3 controls), one-sided",1 / 455 = 0.0022
+Decay block,blocked samples above the highest control,"12 of 12; lowest blocked 0.90%, highest control 0.67%"
+Decay block,"blocked, SMG7 KO clone 2: share %",3.78 (6 samples)
+Decay block,"blocked, SMG7 KO clone 34: share %",3.25 (6 samples)
+ASE,sites with 30 or more G/A people: raw G-to-A ratio range,0.652 to 0.948 (5 sites)
+ASE,"same sites: ratio corrected against homozygotes, range",0.812 to 0.960
+ASE,"bias-corrected G-to-A ratio per person, mean (bootstrap 95% over people)","0.868 (0.828 to 0.906); 133 people, 6 sites"
+ASE,people with corrected ratio below 1,115 of 133
+ASE,primary per-person table: people; fragments per person median (min to max); sites per person median,142; 519 (67 to 1979); 4
+ASE,primary table: pooled G share (bootstrap 95% over people); people below one half,0.4678 (0.4592 to 0.4763); 120 of 142
+ASE,"implied total mRNA of a G/A person relative to A/A, if the copies act independently",0.939
+ASE,"primary table, British: people; pooled G share",36; 0.4677
+ASE,"primary table, Finnish: people; pooled G share",33; 0.4601
+ASE,"primary table, Tuscan: people; pooled G share",34; 0.4685
+ASE,"primary table, Utah: people; pooled G share",39; 0.4746
+FinnGen,H7_ALLERGICCONJUNCTIVITIS: odds ratio (95% interval); cases,0.958 (0.942 to 0.975); 29791
+FinnGen,POLLENALLERG: odds ratio (95% interval); cases,0.954 (0.926 to 0.984); 8776
+FinnGen,L12_ATOPIC: odds ratio (95% interval); cases,0.974 (0.958 to 0.990); 31245
+FinnGen,RHEUMA_SEROPOS_STRICT: odds ratio (95% interval); cases,1.084 (1.046 to 1.124); 6179
+FinnGen,AUTOIMMUNE_HYPERTHYROIDISM: odds ratio (95% interval); cases,1.114 (1.053 to 1.179); 2469
+FinnGen,E4_GRAVES_STRICT: odds ratio (95% interval); cases,1.082 (1.035 to 1.132); 3962
+FinnGen,G6_MS: odds ratio (95% interval); cases,1.064 (1.010 to 1.121); 2926
