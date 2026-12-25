@@ -1,6 +1,5 @@
-# IQGAP1 rs2074585: data and code
+# IQGAP1 rs2074585: data and code and paper
 
-Data tables, code and figure files for the paper
 "A common IQGAP1 variant removes a frame-breaking splice acceptor at an allergy and basophil locus".
 
 ## Layout
